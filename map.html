@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Burial Map | The Never Forgotten</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <style>
+    :root { --bg: #0f1419; --card: #1a2332; --text: #e8eef5; --muted: #9aa5b5; --accent: #c9a227; --border: #2a3545; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: "Segoe UI", system-ui, sans-serif; background: var(--bg); color: var(--text); }
+    header { background: linear-gradient(to bottom, #0a0f14, #151d2a); padding: 2rem 1.5rem 1.2rem; text-align: center; border-bottom: 3px solid var(--accent); }
+    nav { background: #151d2a; padding: 0.75rem 1.5rem; display: flex; justify-content: center; gap: 2rem; border-bottom: 1px solid var(--border); }
+    nav a { color: var(--text); text-decoration: none; font-weight: 500; }
+    nav a:hover, nav a.active { color: var(--accent); }
+    #map { height: 70vh; margin: 1.5rem auto; max-width: 1100px; border-radius: 10px; border: 1px solid var(--border); }
+    footer { text-align: center; padding: 2rem 1rem; color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--border); margin-top: 2rem; }
+    .leaflet-popup-content { font-size: 0.95rem; }
+    .leaflet-popup-content a { color: #c9a227; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Burial Map</h1>
+  </header>
+  <nav>
+    <a href="index.html">Memorial List</a>
+    <a href="map.html" class="active">Burial Map</a>
+  </nav>
+  <div id="map"></div>
+  <footer>
+    The Never Forgotten &nbsp;•&nbsp; 19th Special Forces Group (Airborne)<br>
+    De Oppresso Liber
+  </footer>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>
+    const CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQwfi3qt1jhvv9lwBU8ecYprZLNgFC_g8tODfcY0HB7viMH0JLN0nfKE05Vl_1p7_SI4Cjald7WAB9u/pub?gid=1003124436&single=true&output=csv";
+    const map = L.map('map').setView([39.5, -98.5], 4);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; OpenStreetMap &copy; CARTOcopy; OpenStreetMap contributorscopy; OpenStreetMap contributors'
+    }).addTo(map);
+
+    function parseCSV(text) {
+      const lines = text.split(/\r?\n/).filter(l => l.trim());
+      const headers = lines[0].split(',').map(h => h.replace(/^"|"$/g, '').trim());
+      const rows = [];
+      for (let i = 1; i < lines.length; i++) {
+        const values = [];
+        let current = '', inQuotes = false;
+        for (const c of lines[i]) {
+          if (c === '"') inQuotes = !inQuotes;
+          else if (c === ',' && !inQuotes) { values.push(current.trim().replace(/^"|"$/g, '')); current = ''; }
+          else current += c;
+        }
+        values.push(current.trim().replace(/^"|"$/g, ''));
+        if (values.length >= headers.length) {
+          const obj = {};
+          headers.forEach((h, idx) => obj[h] = values[idx] || '');
+          if (obj.Name) rows.push(obj);
+        }
+      }
+      return rows;
+    }
+
+    fetch(CSV_URL).then(r => r.text()).then(text => {
+      const records = parseCSV(text);
+      records.forEach(r => {
+        const lat = parseFloat(r.Latitude);
+        const lon = parseFloat(r.Longitude);
+        if (!isNaN(lat) && !isNaN(lon)) {
+          L.marker([lat, lon]).addTo(map)
+            .bindPopup(`<strong>${r.Name}</strong><br>${r.Rank || ''} · ${r['Date of Death'] || ''}<br><em>${r['Burial Location'] || ''}</em>`);
+        }
+      });
+    });
+  </script>
+</body>
+</html>
