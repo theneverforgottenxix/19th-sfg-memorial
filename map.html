@@ -21,16 +21,18 @@
 </head>
 <body>
   <header>
-    <h1>Burial Map</h1>
+    <h1><a href="index.html" style="color:inherit;text-decoration:none;">The Never Forgotten</a></h1>
   </header>
   <nav>
-    <a href="index.html">Memorial List</a>
+    <a href="index.html">Home</a>
+    <a href="memorial.html">Memorial List</a>
     <a href="map.html" class="active">Burial Map</a>
   </nav>
   <div id="map"></div>
   <footer>
     The Never Forgotten &nbsp;•&nbsp; 19th Special Forces Group (Airborne)<br>
-    De Oppresso Liber
+    De Oppresso Liber<br>
+    <a href="mailto:theneverforgottenxix@gmail.com?subject=Add%20a%20name%20or%20missing%20detail" style="color:var(--accent);">Add a name or missing detail</a>
   </footer>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script>
@@ -41,25 +43,45 @@
     }).addTo(map);
 
     function parseCSV(text) {
-      const lines = text.split(/\r?\n/).filter(l => l.trim());
-      const headers = lines[0].split(',').map(h => h.replace(/^"|"$/g, '').trim());
+      const lines = [];
+      let current = '', inQuotes = false;
+      for (let i = 0; i < text.length; i++) {
+        const c = text[i];
+        if (c === '"') { inQuotes = !inQuotes; current += c; }
+        else if ((c === '\n' || c === '\r') && !inQuotes) {
+          if (current.trim()) lines.push(current);
+          current = '';
+          if (c === '\r' && text[i+1] === '\n') i++;
+        } else current += c;
+      }
+      if (current.trim()) lines.push(current);
+      if (!lines.length) return [];
+      const headers = splitCSVLine(lines[0]);
       const rows = [];
       for (let i = 1; i < lines.length; i++) {
-        const values = [];
-        let current = '', inQuotes = false;
-        for (const c of lines[i]) {
-          if (c === '"') inQuotes = !inQuotes;
-          else if (c === ',' && !inQuotes) { values.push(current.trim().replace(/^"|"$/g, '')); current = ''; }
-          else current += c;
-        }
-        values.push(current.trim().replace(/^"|"$/g, ''));
-        if (values.length >= headers.length) {
+        const values = splitCSVLine(lines[i]);
+        if (values.length && values[0]) {
           const obj = {};
-          headers.forEach((h, idx) => obj[h] = values[idx] || '');
+          headers.forEach((h, idx) => obj[h] = (values[idx] || '').replace(/^"|"$/g, '').trim());
           if (obj.Name) rows.push(obj);
         }
       }
       return rows;
+    }
+    function splitCSVLine(line) {
+      const result = [];
+      let current = '', inQuotes = false;
+      for (let i = 0; i < line.length; i++) {
+        const c = line[i];
+        if (c === '"') {
+          if (inQuotes && line[i+1] === '"') { current += '"'; i++; }
+          else inQuotes = !inQuotes;
+        } else if (c === ',' && !inQuotes) {
+          result.push(current); current = '';
+        } else current += c;
+      }
+      result.push(current);
+      return result;
     }
 
     fetch(CSV_URL).then(r => r.text()).then(text => {

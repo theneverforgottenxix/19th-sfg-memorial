@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>The Never Forgotten | 19th SFG(A) Memorial</title>
+  <link rel="icon" type="image/png" href="XIX-SF-Crest.png">
   <style>
     :root {
       --bg: #0f1419;
@@ -12,12 +13,6 @@
       --muted: #9aa5b5;
       --accent: #c9a227;
       --border: #2a3545;
-      --kia: #d94a4a;
-      --disease: #d9a04a;
-      --accident: #4a90d9;
-      --suicide: #a04ad9;
-      --homicide: #d94a8e;
-      --other: #8e8e8e;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -25,14 +20,24 @@
       background: var(--bg);
       color: var(--text);
       line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
     }
     header {
       background: linear-gradient(to bottom, #0a0f14, #151d2a);
-      padding: 2.5rem 1.5rem 1.5rem;
+      padding: 2rem 1.5rem 1.2rem;
       text-align: center;
       border-bottom: 3px solid var(--accent);
     }
-    header h1 { font-size: 2.4rem; font-weight: 600; letter-spacing: 0.5px; }
+    header h1 a {
+      color: var(--text);
+      text-decoration: none;
+      font-size: 2.4rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+    header h1 a:hover { color: var(--accent); }
     header .subtitle { color: var(--accent); margin-top: 0.4rem; font-size: 1.1rem; }
     header .motto { color: var(--muted); margin-top: 0.6rem; font-style: italic; }
     nav {
@@ -43,307 +48,101 @@
       gap: 2rem;
       border-bottom: 1px solid var(--border);
     }
-    nav a { color: var(--text); text-decoration: none; font-weight: 500; }
-    nav a:hover, nav a.active { color: var(--accent); }
-    .container { max-width: 1100px; margin: 2rem auto; padding: 0 1.5rem; }
-    .controls { display: flex; gap: 1rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
-    input, select {
-      background: #151d2a;
-      border: 1px solid var(--border);
+    nav a {
       color: var(--text);
-      padding: 0.5rem 0.75rem;
+      text-decoration: none;
+      font-weight: 500;
+    }
+    nav a:hover, nav a.active { color: var(--accent); }
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 1.5rem;
+      text-align: center;
+    }
+    .crest {
+      width: 220px;
+      height: auto;
+      margin-bottom: 2rem;
+      filter: drop-shadow(0 4px 12px rgba(0,0,0,0.5));
+    }
+    .video-wrap {
+      width: 100%;
+      max-width: 900px;
+      margin: 0 auto 2rem;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+    }
+    .video-wrap video {
+      width: 100%;
+      height: auto;
+      display: block;
+      background: #000;
+    }
+    .cta {
+      margin-top: 1rem;
+    }
+    .cta a {
+      display: inline-block;
+      background: var(--accent);
+      color: #111;
+      padding: 0.7rem 1.8rem;
       border-radius: 6px;
-      font-size: 0.95rem;
+      text-decoration: none;
+      font-weight: 600;
+      margin: 0.4rem;
     }
-    input { flex: 1; min-width: 200px; }
-    table { width: 100%; border-collapse: collapse; background: var(--card); border-radius: 10px; overflow: hidden; }
-    th, td { padding: 0.85rem 1rem; text-align: left; border-bottom: 1px solid var(--border); }
-    th { background: #151d2a; color: var(--accent); font-weight: 600; cursor: pointer; user-select: none; }
-    th:hover { background: #1e2838; }
-    tr:hover td { background: #1e2838; }
-    .photo {
-      width: 42px; height: 42px; border-radius: 50%; object-fit: cover;
-      vertical-align: middle; margin-right: 0.6rem; border: 1px solid var(--border); background: #151d2a;
+    .cta a:hover { filter: brightness(1.1); }
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+      border-top: 1px solid var(--border);
     }
-    .photo.placeholder {
-      display: inline-flex; align-items: center; justify-content: center;
-      font-size: 0.75rem; font-weight: 600; color: var(--accent);
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
     }
-    .name-cell { display: flex; align-items: center; }
-    a.name-link { color: var(--text); text-decoration: none; font-weight: 500; cursor: pointer; }
-    a.name-link:hover { color: var(--accent); }
-    .badge { display: inline-block; padding: 0.15rem 0.5rem; border-radius: 4px; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; }
-    .kia { background: var(--kia); color: #fff; }
-    .disease, .illness { background: var(--disease); color: #111; }
-    .accident { background: var(--accident); color: #fff; }
-    .suicide { background: var(--suicide); color: #fff; }
-    .homicide { background: var(--homicide); color: #fff; }
-    .other { background: var(--other); color: #fff; }
-    footer { text-align: center; padding: 2.5rem 1rem; color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--border); margin-top: 3rem; }
-    .stats { display: flex; gap: 1.5rem; justify-content: center; margin-bottom: 1.5rem; flex-wrap: wrap; color: var(--muted); font-size: 0.9rem; }
-    .stats strong { color: var(--accent); }
-    .loading { text-align: center; padding: 3rem; color: var(--muted); }
-    .error { text-align: center; padding: 2rem; color: #d94a4a; }
-    /* Detail view */
-    #detail { display: none; }
-    #detail.active { display: block; }
-    #list { display: block; }
-    #list.hidden { display: none; }
-    .hero { background: linear-gradient(to bottom, #0a0f14, #1a2332); padding: 3rem 1.5rem 2rem; text-align: center; border-bottom: 3px solid var(--accent); }
-    .photo-wrap { width: 220px; height: 280px; margin: 0 auto 1.5rem; border-radius: 8px; overflow: hidden; border: 3px solid var(--accent); box-shadow: 0 8px 24px rgba(0,0,0,0.4); background: #151d2a; }
-    .photo-wrap img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
-    .detail h1 { font-size: 2.2rem; font-weight: 600; }
-    .rank-unit { color: var(--accent); font-size: 1.15rem; margin-top: 0.4rem; font-weight: 500; }
-    .dates { color: var(--muted); margin-top: 0.6rem; }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 1.5rem 1.75rem; margin-bottom: 1.5rem; }
-    .card h2 { color: var(--accent); font-size: 1.15rem; margin-bottom: 0.8rem; border-bottom: 1px solid var(--border); padding-bottom: 0.4rem; }
-    .grid { display: grid; grid-template-columns: 160px 1fr; gap: 0.5rem 1rem; font-size: 0.98rem; }
-    .grid dt { color: var(--muted); }
-    .grid dd { color: var(--text); }
-    .notes { white-space: pre-wrap; color: #d0d8e0; }
-    .links a { color: var(--accent); text-decoration: none; display: inline-block; margin-right: 1.2rem; margin-bottom: 0.5rem; }
-    .links a:hover { text-decoration: underline; }
-    .back-btn { display: inline-block; margin: 1rem 0; color: var(--accent); text-decoration: none; font-weight: 500; }
-    .back-btn:hover { text-decoration: underline; }
-    @media (max-width: 600px) {
-      .grid { grid-template-columns: 1fr; gap: 0.2rem; }
-      .grid dt { font-weight: 600; margin-top: 0.6rem; }
-    }
+    footer a:hover { text-decoration: underline; }
   </style>
 </head>
 <body>
   <header>
-    <h1>The Never Forgotten</h1>
+    <h1><a href="index.html">The Never Forgotten</a></h1>
     <div class="subtitle">19th Special Forces Group (Airborne) Memorial</div>
     <div class="motto">De Oppresso Liber</div>
   </header>
 
   <nav>
-    <a href="#" onclick="showList(); return false;" class="active" id="nav-list">Memorial List</a>
+    <a href="index.html" class="active">Home</a>
+    <a href="memorial.html">Memorial List</a>
     <a href="map.html">Burial Map</a>
   </nav>
 
-  <div id="list">
-    <main class="container">
-      <div class="stats" id="stats"></div>
-      <div class="controls">
-        <input type="text" id="search" placeholder="Search name, rank, or unit..." oninput="renderList()">
-        <select id="causeFilter" onchange="renderList()">
-          <option value="">All Causes</option>
-          <option value="KIA">KIA</option>
-          <option value="Illness">Illness / Disease</option>
-          <option value="Accident">Accident</option>
-          <option value="Suicide">Suicide</option>
-          <option value="Homicide">Homicide</option>
-          <option value="Training">Training</option>
-        </select>
-      </div>
-      <div id="table-container">
-        <div class="loading">Loading memorial data…</div>
-      </div>
-    </main>
-  </div>
-
-  <div id="detail"></div>
+  <main>
+    <img class="crest" src="XIX-SF-Crest.png" alt="19th Special Forces Group Crest">
+    <div class="video-wrap">
+      <video controls playsinline poster="">
+        <source src="home-video.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
+    </div>
+    <div class="cta">
+      <a href="memorial.html">View Memorial List</a>
+      <a href="map.html">Burial Map</a>
+    </div>
+  </main>
 
   <footer>
     The Never Forgotten &nbsp;•&nbsp; 19th Special Forces Group (Airborne)<br>
-    De Oppresso Liber
+    De Oppresso Liber<br>
+    <a href="mailto:theneverforgottenxix@gmail.com?subject=Add%20a%20name%20or%20missing%20detail">Add a name or missing detail</a>
   </footer>
-
-  <script>
-    const CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQwfi3qt1jhvv9lwBU8ecYprZLNgFC_g8tODfcY0HB7viMH0JLN0nfKE05Vl_1p7_SI4Cjald7WAB9u/pub?gid=1003124436&single=true&output=csv";
-    let records = [];
-
-    function parseCSV(text) {
-      const lines = text.split(/\r?\n/).filter(l => l.trim());
-      if (!lines.length) return [];
-      const headers = lines[0].split(',').map(h => h.replace(/^"|"$/g, '').trim());
-      const rows = [];
-      for (let i = 1; i < lines.length; i++) {
-        const values = [];
-        let current = '';
-        let inQuotes = false;
-        for (let j = 0; j < lines[i].length; j++) {
-          const c = lines[i][j];
-          if (c === '"') {
-            inQuotes = !inQuotes;
-          } else if (c === ',' && !inQuotes) {
-            values.push(current.trim().replace(/^"|"$/g, ''));
-            current = '';
-          } else {
-            current += c;
-          }
-        }
-        values.push(current.trim().replace(/^"|"$/g, ''));
-        if (values.length >= headers.length) {
-          const obj = {};
-          headers.forEach((h, idx) => obj[h] = values[idx] || '');
-          if (obj.Name) rows.push(obj);
-        }
-      }
-      return rows;
-    }
-
-    function causeClass(general) {
-      const g = (general || '').toLowerCase();
-      if (g.includes('kia') || g.includes('killed')) return 'kia';
-      if (g.includes('illness') || g.includes('disease') || g.includes('cancer')) return 'disease';
-      if (g.includes('accident') || g.includes('training')) return 'accident';
-      if (g.includes('suicide')) return 'suicide';
-      if (g.includes('homicide')) return 'homicide';
-      return 'other';
-    }
-
-    function causeBadge(general) {
-      const cls = causeClass(general);
-      let short = general || '—';
-      if (short.toLowerCase().includes('illness') || short.toLowerCase().includes('disease')) short = 'Illness';
-      else if (short.toLowerCase().includes('kia')) short = 'KIA';
-      else if (short.toLowerCase().includes('training')) short = 'Training';
-      return `<span class="badge ${cls}">${escapeHtml(short)}</span>`;
-    }
-
-    function escapeHtml(str) {
-      return String(str || '').replace(/[&<>"']/g, m => ({'&':'&','<':'<','>':'>','"':'"',"'":'&#39;'}[m]));
-    }
-
-    function photoHtml(url, name) {
-      if (url && url.startsWith('http')) {
-        return `<img class="photo" src="${escapeHtml(url)}" alt="" onerror="this.style.display='none'">`;
-      }
-      const initials = (name || '').split(',')[0].split(' ').filter(Boolean).slice(0,2).map(w => w[0]).join('').toUpperCase();
-      return `<div class="photo placeholder">${escapeHtml(initials || '?')}</div>`;
-    }
-
-    function displayName(name) {
-      if (!name) return '';
-      if (name.includes(',')) {
-        const [last, first] = name.split(',', 2);
-        return `${first.trim()} ${last.trim()}`;
-      }
-      return name;
-    }
-
-    function renderList() {
-      const search = (document.getElementById('search').value || '').toLowerCase();
-      const cause = (document.getElementById('causeFilter').value || '').toLowerCase();
-      const filtered = records.filter(r => {
-        const text = `${r.Name} ${r.Rank} ${r.Unit} ${r['General Cause']}`.toLowerCase();
-        const matchSearch = !search || text.includes(search);
-        const matchCause = !cause || (r['General Cause'] || '').toLowerCase().includes(cause);
-        return matchSearch && matchCause;
-      });
-
-      let html = `<table id="memorialTable"><thead><tr>
-        <th>Name</th><th>Rank</th><th>Date of Death</th><th>Unit</th><th>Cause</th>
-      </tr></thead><tbody>`;
-      filtered.forEach(r => {
-        const slug = r['Tribute Page Slug'] || '';
-        html += `<tr>
-          <td class="name-cell">
-            ${photoHtml(r['Photo URL'], r.Name)}
-            <a class="name-link" onclick="showDetail('${escapeHtml(slug || r.Name)}')">${escapeHtml(r.Name)}</a>
-          </td>
-          <td>${escapeHtml(r.Rank || '—')}</td>
-          <td>${escapeHtml(r['Date of Death'] || '—')}</td>
-          <td>${escapeHtml(r.Unit || '—')}</td>
-          <td>${causeBadge(r['General Cause'])}</td>
-        </tr>`;
-      });
-      html += '</tbody></table>';
-      document.getElementById('table-container').innerHTML = html;
-      document.getElementById('stats').innerHTML = `<span><strong>${records.length}</strong> members honored</span> · <span>Showing ${filtered.length}</span>`;
-    }
-
-    function showDetail(key) {
-      const r = records.find(x => (x['Tribute Page Slug'] || x.Name) === key || x.Name === key);
-      if (!r) return;
-      const name = displayName(r.Name);
-      const photo = r['Photo URL'] && r['Photo URL'].startsWith('http')
-        ? `<div class="photo-wrap"><img src="${escapeHtml(r['Photo URL'])}" alt="${escapeHtml(name)}" onerror="this.parentElement.style.display='none'"></div>`
-        : '';
-      const coords = (r.Latitude && r.Longitude) ? `${r.Latitude}, ${r.Longitude}` : '—';
-      const links = formatLinks(r['Find a Grave / Obituary']);
-
-      document.getElementById('detail').innerHTML = `
-        <div class="hero">
-          ${photo}
-          <h1>${escapeHtml(name)}</h1>
-          <div class="rank-unit">${escapeHtml(r.Rank || '')} &nbsp;•&nbsp; ${escapeHtml(r.Unit || '')}</div>
-          <div class="dates">${escapeHtml(r['Date of Death'] || '')}</div>
-        </div>
-        <main class="container">
-          <a class="back-btn" href="#" onclick="showList(); return false;">← Back to Memorial List</a>
-          <section class="card">
-            <h2>Service Details</h2>
-            <dl class="grid">
-              <dt>Rank</dt><dd>${escapeHtml(r.Rank || '—')}</dd>
-              <dt>Unit</dt><dd>${escapeHtml(r.Unit || '—')}</dd>
-              <dt>Service Status</dt><dd>${escapeHtml(r['Service Status'] || '—')}</dd>
-              <dt>MOS</dt><dd>${escapeHtml(r.MOS || '—')}</dd>
-              <dt>Date of Death</dt><dd>${escapeHtml(r['Date of Death'] || '—')}</dd>
-            </dl>
-          </section>
-          <section class="card">
-            <h2>Cause of Death</h2>
-            <dl class="grid">
-              <dt>General Cause</dt><dd>${escapeHtml(r['General Cause'] || '—')}</dd>
-              <dt>Specific Cause</dt><dd>${escapeHtml(r['Specific Cause'] || '—')}</dd>
-            </dl>
-          </section>
-          <section class="card">
-            <h2>Burial</h2>
-            <dl class="grid">
-              <dt>Location</dt><dd>${escapeHtml(r['Burial Location'] || '—')}</dd>
-              <dt>Coordinates</dt><dd>${escapeHtml(coords)}</dd>
-            </dl>
-          </section>
-          ${r.Notes ? `<section class="card"><h2>Notes</h2><p class="notes">${escapeHtml(r.Notes)}</p></section>` : ''}
-          ${links ? `<section class="card"><h2>Links & Tributes</h2><div class="links">${links}</div></section>` : ''}
-        </main>`;
-      document.getElementById('list').classList.add('hidden');
-      document.getElementById('detail').classList.add('active');
-      window.scrollTo(0, 0);
-    }
-
-    function formatLinks(str) {
-      if (!str) return '';
-      const parts = str.split(/[|;,\n]/).map(s => s.trim()).filter(Boolean);
-      return parts.map(p => {
-        if (p.startsWith('http')) {
-          let label = 'Link';
-          if (p.includes('findagrave')) label = 'Find a Grave';
-          else if (p.includes('legacy') || p.includes('obituary') || p.includes('mortuary')) label = 'Obituary';
-          else if (p.includes('greenberet')) label = 'Green Beret Foundation';
-          else if (p.includes('army.mil')) label = 'Army.mil';
-          else if (p.includes('wikipedia')) label = 'Wikipedia';
-          return `<a href="${escapeHtml(p)}" target="_blank" rel="noopener">${escapeHtml(label)}</a>`;
-        }
-        return escapeHtml(p);
-      }).join(' ');
-    }
-
-    function showList() {
-      document.getElementById('list').classList.remove('hidden');
-      document.getElementById('detail').classList.remove('active');
-      document.getElementById('detail').innerHTML = '';
-    }
-
-    async function load() {
-      try {
-        const res = await fetch(CSV_URL);
-        if (!res.ok) throw new Error('Failed to load');
-        const text = await res.text();
-        records = parseCSV(text);
-        renderList();
-      } catch (e) {
-        document.getElementById('table-container').innerHTML = `<div class="error">Could not load data from Google Sheet.<br>Please check the published CSV link.</div>`;
-        console.error(e);
-      }
-    }
-
-    load();
-  </script>
 </body>
 </html>
